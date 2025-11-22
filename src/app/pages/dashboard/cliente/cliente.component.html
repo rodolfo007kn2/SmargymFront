@@ -1,0 +1,43 @@
+<div class="container mt-4">
+
+  <h2 class="fw-bold mb-4">Lista de Clientes</h2>
+
+  <!-- Loading -->
+  @if (cargando) {
+    <div class="text-center py-5">
+      <div class="spinner-border"></div>
+      <p class="text-muted mt-2">Cargando clientes...</p>
+    </div>
+  }
+
+  <!-- Tabla -->
+  @if (!cargando && clientes.length > 0) {
+    <table class="table table-hover shadow-sm">
+      <thead class="table-primary">
+        <tr>
+          <th>#</th>
+          <th>Nombre completo</th>
+          <th>DNI</th>
+          <th>Correo</th>
+          <th>Teléfono</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (c of clientes; track c.codcliente) {
+          <tr>
+            <td>{{c.codcliente}}</td>
+            <td>{{c.nombre}} {{c.apepat}} {{c.apemat}}</td>
+            <td>{{c.nrodocumento}}</td>
+            <td>{{c.correo}}</td>
+            <td>{{c.telefono}}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+ @if (!cargando && (clientes?.length ?? 0) === 0) {
+  <p class="text-center text-muted">No hay clientes registrados.</p>
+}
+</div>

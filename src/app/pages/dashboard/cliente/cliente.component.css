@@ -1,0 +1,11 @@
+.card {
+  border-radius: 12px;
+}
+
+.btn {
+  border-radius: 8px !important;
+}
+
+table tbody tr:hover {
+  background: #f7f7f7;
+}

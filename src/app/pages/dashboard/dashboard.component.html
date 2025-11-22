@@ -1,0 +1,42 @@
+<div class="d-flex">
+
+  <!-- Sidebar -->
+  <div class="sidebar bg-dark text-white p-3">
+    <h3 class="text-center mb-4">SmartGym</h3>
+
+    <ul class="nav flex-column">
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" (click)="goToHome()">
+          🏠 Home
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" (click)="goToCliente()">
+          👤 Clientes
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" (click)="goToEntrenador()">
+          💪 Entrenadores
+        </a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link text-white" (click)="goToReserva()">
+          📅 Reservas
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="content flex-grow-1 p-4">
+      <router-outlet></router-outlet>
+  </div>
+
+</div>

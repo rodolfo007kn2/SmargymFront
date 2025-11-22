@@ -1,0 +1,101 @@
+<div class="container my-5">
+
+    <div class="card p-4 mb-5 shadow-sm">
+        <h2 class="card-title text-primary mb-4">📅 Crear Nueva Reserva</h2>
+
+        @if (mensaje) {
+            <div class="alert"
+                 [ngClass]="{'alert-success': !errorGuardado, 'alert-danger': errorGuardado}"
+                 role="alert">
+                {{ mensaje }}
+            </div>
+        }
+
+        <form (ngSubmit)="guardarReserva()" #f="ngForm">
+
+            <div class="form-group mb-3">
+                <label for="codcliente" class="form-label">Cliente</label>
+                <select id="codcliente"
+                        name="codcliente"
+                        [(ngModel)]="reserva.codcliente"
+                        class="form-control"
+                        required>
+                    <option [ngValue]="0" disabled>-- Seleccione un cliente --</option>
+
+                    @for (c of clientes; track c.codcliente) {
+                        <option [value]="c.codcliente">{{ c.nombre }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="codentrenador" class="form-label">Entrenador</label>
+                <select id="codentrenador"
+                        name="codentrenador"
+                        [(ngModel)]="reserva.codentrenador"
+                        class="form-control"
+                        required>
+                    <option [ngValue]="0" disabled>-- Seleccione un entrenador --</option>
+
+                    @for (e of entrenadores; track e.codentrenador) {
+                        <option [value]="e.codentrenador">{{ e.nombre }} ({{ e.especialidad }})</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-4">
+                <label for="horayfecha" class="form-label">Fecha y Hora</label>
+                <input type="datetime-local"
+                       id="horayfecha"
+                       name="horayfecha"
+                       [(ngModel)]="reserva.horayfecha"
+                       class="form-control"
+                       required>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success w-100"
+                    [disabled]="!f.valid || reserva.codcliente === 0 || reserva.codentrenador === 0">
+                Guardar Reserva
+            </button>
+        </form>
+    </div>
+
+    <hr class="my-5">
+
+    <h3>📋 Listado Actual de Reservas</h3>
+
+    @if (error) {
+        <div class="alert alert-warning">{{ error }}</div>
+    }
+
+    <table class="table table-striped table-hover border">
+        <thead>
+            <tr>
+                <th>Cód.</th>
+                <th>Cliente</th>
+                <th>Entrenador</th>
+                <th>Especialidad</th>
+                <th>Hora y Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (res of reservas; track res.codreserva) {
+                <tr>
+                    <td>{{ res.codreserva }}</td>
+                    <td>{{ res.cliente }}</td>
+                    <td>{{ res.entrenador }}</td>
+                    <td>{{ res.especialidad }}</td>
+                    <td>{{ res.horayfecha }}</td>
+                </tr>
+            }
+            @empty {
+                <tr>
+                    <td colspan="5" class="text-center">
+                        {{ cargando ? 'Cargando reservas...' : 'No hay reservas registradas.' }}
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
